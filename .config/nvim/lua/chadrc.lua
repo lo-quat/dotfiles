@@ -6,6 +6,7 @@ local M = {}
 
 M.base46 = {
   theme = "decay",
+  transparency = true,
 }
 
 M.ui = {
