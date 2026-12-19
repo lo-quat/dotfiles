@@ -38,12 +38,6 @@ rex.bind("ctrl+t>n", "client.tab.next")
 rex.bind("ctrl+t>p", "client.tab.previous")
 rex.bind("ctrl+t>-", "pane.split", { direction = "down" })
 
--- Toolbar tab up/down: cmd+j / cmd+k instead of the defaults.
--- cmd+k was Change Session; that stays on ctrl+t>g.
-rex.unbind("ctrl+tab")
-rex.unbind("shift+cmd+]")
-rex.unbind("ctrl+shift+tab")
-rex.unbind("shift+cmd+[")
-rex.unbind("cmd+k")
-rex.bind("cmd+j", "client.tab.next")
-rex.bind("cmd+k", "client.tab.previous")
+-- Cross-session activity popup; cmd+. toggled the vertical sidebar's Activity,
+-- which the horizontal tab bar doesn't use.
+rex.bind("cmd+.", "pane.view_activity")
