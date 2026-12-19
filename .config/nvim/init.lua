@@ -9,7 +9,13 @@ if not vim.loop.fs_stat(lazypath) then
   vim.fn.system { "git", "clone", "--filter=blob:none", repo, "--branch=stable", lazypath }
 end
 
-vim.opt.title = true
+-- Leave the terminal title alone when Claude Code opens Neovim as its prompt
+-- editor (ctrl+g, a claude-prompt-*.md file), so the title keeps Claude Code's
+-- conversation name.
+local claude_prompt = vim.iter(vim.fn.argv()):any(function(f)
+  return vim.fs.basename(f):match "^claude%-prompt%-" ~= nil
+end)
+vim.opt.title = not claude_prompt
 vim.opt.rtp:prepend(lazypath)
 
 local lazy_config = require "configs.lazy"
