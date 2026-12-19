@@ -28,6 +28,18 @@ map("t", "<Esc>", "<C-\\><C-n>", { desc = "Enter terminal nomal mode" })
 map("n", "<C-p>", ":lua require('nvchad.tabufline').move_buf(1)<CR>", { desc = "Move buffer right" })
 map("n", "<C-q>", ":lua require('nvchad.tabufline').move_buf(-1)<CR>", { desc = "Move buffer left" })
 unmap("i", "<C-h>")
+
+-- ctrl+h/j/k/l: move between splits, and past the edge into the next Rex pane.
+-- Rex's init.lua forwards these keys to (n)vim instead of moving pane focus.
+for key, dir in pairs { h = "left", j = "down", k = "up", l = "right" } do
+  map("n", "<C-" .. key .. ">", function()
+    local win = vim.api.nvim_get_current_win()
+    vim.cmd("wincmd " .. key)
+    if vim.api.nvim_get_current_win() == win and vim.env.REX_BLOCK and vim.fn.executable "rex" == 1 then
+      vim.system { "rex", "focus", dir }
+    end
+  end, { desc = "Switch window or Rex pane " .. dir })
+end
 map("n", "<leader>rs", function()
   local file = vim.fn.expand "%"
   local line = vim.fn.line "."
