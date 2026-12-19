@@ -27,6 +27,13 @@ if [ ! -L ~/.config/nvim ]; then
     echo "✓ Created nvim symlink"
 fi
 
+# Rex: link only init.lua
+mkdir -p ~/.config/rex
+if [ ! -L ~/.config/rex/init.lua ]; then
+    ln -s ~/dotfiles/.config/rex/init.lua ~/.config/rex/init.lua
+    echo "✓ Created rex config symlink"
+fi
+
 # Hunk: link only config.toml (~/.config/hunk also holds local state)
 mkdir -p ~/.config/hunk
 if [ ! -L ~/.config/hunk/config.toml ]; then
