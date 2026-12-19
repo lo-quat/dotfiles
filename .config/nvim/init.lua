@@ -10,13 +10,6 @@ if not vim.loop.fs_stat(lazypath) then
 end
 
 vim.opt.title = true
--- Clear the title on exit: Rex reads " - Nvim" in it to decide whether ctrl+h/j/k/l
--- go to Neovim (see mappings.lua), and would otherwise keep the stale title.
-vim.api.nvim_create_autocmd("VimLeavePre", {
-  callback = function()
-    io.stdout:write "\27]2;\7"
-  end,
-})
 vim.opt.rtp:prepend(lazypath)
 
 local lazy_config = require "configs.lazy"

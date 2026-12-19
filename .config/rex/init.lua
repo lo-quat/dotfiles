@@ -47,30 +47,3 @@ rex.unbind("shift+cmd+[")
 rex.unbind("cmd+k")
 rex.bind("cmd+j", "client.tab.next")
 rex.bind("cmd+k", "client.tab.previous")
-
--- Seamless ctrl+h/j/k/l between Rex panes and Neovim splits (vim-tmux-navigator style).
--- When the focused pane runs (n)vim or Claude Code, the key goes to it; Neovim moves between its
--- splits and calls `rex focus <dir>` at the edge. Otherwise Rex moves pane focus.
-local terminal = "com.superlogical.terminal"
-local vim_names = { nvim = true, vim = true, vi = true, view = true, vimdiff = true }
-
--- (n)vim may not be the foreground process, e.g. when Claude Code opens it as
--- its prompt editor, so also trust Neovim's " - Nvim" title (cleared on exit).
-local function runs_vim(block_id)
-  if block_id == nil then return false end
-  local p = rex.block.call(terminal, "process", { block_id = block_id })
-  local fg = p and p.foreground
-  if fg ~= nil and vim_names[(fg.name or ""):lower()] then return true end
-  -- Claude Code needs ctrl+h/j/k/l in its prompt (its binary is named after its version).
-  if fg ~= nil and (fg.argv0 == "claude" or (fg.path or ""):find("/claude/versions/", 1, true)) then return true end
-  local t = rex.block.call(terminal, "title", { block_id = block_id })
-  return t ~= nil and (t.title or ""):lower():match(" %- n?vim$") ~= nil
-end
-
-for key, dir in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
-  rex.bind("ctrl+" .. key, function(ctx, ev)
-    if runs_vim(ctx.block_id) then return false end
-    rex.session.focus_direction{ direction = dir }
-    return true
-  end)
-end
