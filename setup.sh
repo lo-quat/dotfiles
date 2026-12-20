@@ -12,11 +12,6 @@ fi
 
 mkdir -p ~/.config
 
-if [ ! -L ~/.config/ghostty ]; then
-    ln -s ~/dotfiles/.config/ghostty ~/.config/ghostty
-    echo "✓ Created ghostty symlink"
-fi
-
 if [ ! -L ~/.config/nvim ]; then
     ln -s ~/dotfiles/.config/nvim ~/.config/nvim
     echo "✓ Created nvim symlink"
@@ -57,7 +52,7 @@ else
 fi
 
 # Install packages via Homebrew
-PACKAGES=(neovim font-jetbrains-mono-nerd-font fzf ripgrep ghostty jq)
+PACKAGES=(neovim font-jetbrains-mono-nerd-font fzf ripgrep jq)
 
 for package in "${PACKAGES[@]}"; do
     if brew list "$package" &> /dev/null || brew list --cask "$package" &> /dev/null; then
