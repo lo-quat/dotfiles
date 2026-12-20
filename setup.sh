@@ -17,11 +17,6 @@ if [ ! -L ~/.config/ghostty ]; then
     echo "✓ Created ghostty symlink"
 fi
 
-if [ ! -L ~/.config/tmux ]; then
-    ln -s ~/dotfiles/.config/tmux ~/.config/tmux
-    echo "✓ Created tmux symlink"
-fi
-
 if [ ! -L ~/.config/nvim ]; then
     ln -s ~/dotfiles/.config/nvim ~/.config/nvim
     echo "✓ Created nvim symlink"
@@ -62,7 +57,7 @@ else
 fi
 
 # Install packages via Homebrew
-PACKAGES=(neovim tmux font-jetbrains-mono-nerd-font fzf ripgrep ghostty jq)
+PACKAGES=(neovim font-jetbrains-mono-nerd-font fzf ripgrep ghostty jq)
 
 for package in "${PACKAGES[@]}"; do
     if brew list "$package" &> /dev/null || brew list --cask "$package" &> /dev/null; then

@@ -3,7 +3,7 @@
 -- Prefix ctrl+t: pass it through to programs when pressed twice.
 rex.bind("ctrl+t>ctrl+t", "pane.send_key", { key = "ctrl+t" })
 
--- tmux (~/.config/tmux/tmux.conf)
+-- Carried over from the old tmux config
 rex.bind("ctrl+t>k", "pane.focus", { direction = "up" })
 rex.bind("ctrl+t>j", "pane.focus", { direction = "down" })
 rex.bind("ctrl+t>h", "pane.focus", { direction = "left" })
